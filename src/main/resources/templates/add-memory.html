@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Memory | Life Capsule</title>
+
+    <link rel="stylesheet" href="add-memory.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- Back -->
+    <a href="memories.html" class="back-link">
+        ← Back to Memories
+    </a>
+
+
+    <!-- Header -->
+    <header class="page-header">
+
+        <span class="eyebrow">PRESERVE THE MOMENT</span>
+
+        <h1>Create a Memory</h1>
+
+        <p>
+            Capture the little moments you'll want to remember forever.
+        </p>
+
+    </header>
+
+
+    <!-- Main Form -->
+    <form class="memory-form" id="memoryForm">
+
+
+        <!-- ================= TITLE ================= -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <span class="section-number">01</span>
+
+                <div>
+                    <h2>Give it a name</h2>
+                    <p>A title that brings the moment back.</p>
+                </div>
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="memoryTitle">Memory Title</label>
+
+                <input
+                    type="text"
+                    id="memoryTitle"
+                    placeholder="Our first college trip..."
+                    required
+                >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= STORY ================= -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+
+                <span class="section-number">02</span>
+
+                <div>
+                    <h2>Tell the story</h2>
+                    <p>Write down what you want your future self to remember.</p>
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="memoryText">Your Memory</label>
+
+                <textarea
+                    id="memoryText"
+                    rows="8"
+                    placeholder="What happened? How did you feel? Who was there?"
+                ></textarea>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= VOICE ================= -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+
+                <span class="section-number">03</span>
+
+                <div>
+                    <h2>Capture your voice</h2>
+                    <p>Sometimes your voice tells the story better than words.</p>
+                </div>
+
+            </div>
+
+
+            <div class="voice-card">
+
+                <div class="voice-symbol">
+                    🎙
+                </div>
+
+                <div class="voice-info">
+
+                    <h3>Voice Memory</h3>
+
+                    <p id="voiceStatus">
+                        Record yourself talking about this moment.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="record-button"
+                    id="recordBtn"
+                >
+                    <span>●</span>
+                    Record
+                </button>
+
+            </div>
+
+
+            <div class="recording-preview" id="audioContainer">
+
+                <audio id="audioPlayback" controls></audio>
+
+                <button
+                    type="button"
+                    class="remove-media"
+                    id="removeAudio"
+                >
+                    Remove
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= MEDIA ================= -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+
+                <span class="section-number">04</span>
+
+                <div>
+                    <h2>Add the moment</h2>
+                    <p>Bring your memory to life with photos or videos.</p>
+                </div>
+
+            </div>
+
+
+
+            <!-- PHOTO -->
+
+            <div class="media-card">
+
+                <div class="media-top">
+
+                    <div class="media-icon">
+                        📷
+                    </div>
+
+                    <div>
+                        <h3>Photo</h3>
+                        <p>Keep a picture from this moment.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="media-buttons">
+
+                    <label class="media-button">
+
+                        <span>📷</span>
+
+                        Take Photo
+
+                        <input
+                            type="file"
+                            id="memoryImageCamera"
+                            accept="image/*"
+                            capture="environment"
+                            hidden
+                        >
+
+                    </label>
+
+
+                    <label class="media-button secondary">
+
+                        <span>🖼</span>
+
+                        Choose from Media
+
+                        <input
+                            type="file"
+                            id="memoryImage"
+                            accept="image/*"
+                            hidden
+                        >
+
+                    </label>
+
+                </div>
+
+
+                <div
+                    class="image-preview"
+                    id="imagePreview"
+                ></div>
+
+            </div>
+
+
+
+            <!-- VIDEO -->
+
+            <div class="media-card">
+
+                <div class="media-top">
+
+                    <div class="media-icon video-icon">
+                        🎥
+                    </div>
+
+                    <div>
+
+                        <h3>Video</h3>
+
+                        <p>
+                            Record yourself or add an existing video.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="media-buttons">
+
+                    <button
+                        type="button"
+                        class="media-button"
+                        id="openCamera"
+                    >
+
+                        <span>🎥</span>
+
+                        Record Video
+
+                    </button>
+
+
+                    <label class="media-button secondary">
+
+                        <span>📁</span>
+
+                        Choose from Media
+
+                        <input
+                            type="file"
+                            id="memoryVideo"
+                            accept="video/*"
+                            hidden
+                        >
+
+                    </label>
+
+                </div>
+
+
+                <div
+                    class="video-preview"
+                    id="videoPreview"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= DETAILS ================= -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+
+                <span class="section-number">05</span>
+
+                <div>
+                    <h2>Remember how it felt</h2>
+                    <p>Add a few details to this memory.</p>
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+
+                <div class="input-group">
+
+                    <label for="memoryDate">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="memoryDate"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="memoryMood">
+                        Mood
+                    </label>
+
+                    <select id="memoryMood">
+
+                        <option value="">
+                            Select mood
+                        </option>
+
+                        <option value="happy">
+                            😊 Happy
+                        </option>
+
+                        <option value="loved">
+                            ❤️ Loved
+                        </option>
+
+                        <option value="excited">
+                            🤩 Excited
+                        </option>
+
+                        <option value="peaceful">
+                            😌 Peaceful
+                        </option>
+
+                        <option value="funny">
+                            😂 Funny
+                        </option>
+
+                        <option value="emotional">
+                            🥹 Emotional
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="memoryTags">
+                    Tags
+                </label>
+
+                <input
+                    type="text"
+                    id="memoryTags"
+                    placeholder="friends, college, birthday..."
+                >
+
+                <span class="helper-text">
+                    Separate multiple tags with commas.
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ACTIONS ================= -->
+
+        <div class="form-actions">
+
+            <a
+                href="memories.html"
+                class="cancel-button"
+            >
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="save-button"
+            >
+                Save Memory
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+
+<!-- ================= VIDEO CAMERA MODAL ================= -->
+
+<div
+    class="camera-modal"
+    id="cameraModal"
+>
+
+    <div class="camera-box">
+
+        <button
+            type="button"
+            class="close-camera"
+            id="closeCamera"
+        >
+            ×
+        </button>
+
+
+        <div class="camera-header">
+
+            <span class="eyebrow">
+                VIDEO MEMORY
+            </span>
+
+            <h2>Capture this moment</h2>
+
+        </div>
+
+
+        <video
+            id="cameraPreview"
+            autoplay
+            muted
+            playsinline
+        ></video>
+
+
+        <div class="camera-controls">
+
+            <button
+                type="button"
+                id="startVideo"
+                class="camera-record"
+            >
+                ● Start Recording
+            </button>
+
+            <button
+                type="button"
+                id="stopVideo"
+                class="camera-stop"
+                disabled
+            >
+                ■ Stop
+            </button>
+
+        </div>
+
+
+        <p id="cameraStatus">
+            Your camera preview will appear here.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    /* =====================================================
+       VOICE RECORDING
+    ===================================================== */
+
+    let audioRecorder;
+    let audioChunks = [];
+    let audioStream;
+
+    const recordBtn =
+        document.getElementById("recordBtn");
+
+    const voiceStatus =
+        document.getElementById("voiceStatus");
+
+    const audioContainer =
+        document.getElementById("audioContainer");
+
+    const audioPlayback =
+        document.getElementById("audioPlayback");
+
+    const removeAudio =
+        document.getElementById("removeAudio");
+
+
+    recordBtn.addEventListener("click", async () => {
+
+        if (!audioRecorder || audioRecorder.state === "inactive") {
+
+            try {
+
+                audioStream =
+                    await navigator.mediaDevices.getUserMedia({
+                        audio: true
+                    });
+
+
+                audioChunks = [];
+
+                audioRecorder =
+                    new MediaRecorder(audioStream);
+
+
+                audioRecorder.ondataavailable = event => {
+
+                    if (event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+
+                };
+
+
+                audioRecorder.onstop = () => {
+
+                    const audioBlob =
+                        new Blob(audioChunks, {
+                            type: "audio/webm"
+                        });
+
+
+                    const audioURL =
+                        URL.createObjectURL(audioBlob);
+
+
+                    audioPlayback.src = audioURL;
+
+                    audioContainer.classList.add("show");
+
+                    voiceStatus.textContent =
+                        "Your voice memory is ready.";
+
+                };
+
+
+                audioRecorder.start();
+
+
+                recordBtn.classList.add("recording");
+
+                recordBtn.innerHTML =
+                    "<span>■</span> Stop Recording";
+
+                voiceStatus.textContent =
+                    "Recording... speak naturally.";
+
+
+            } catch (error) {
+
+                alert(
+                    "Please allow microphone access to record your voice."
+                );
+
+            }
+
+        } else {
+
+            audioRecorder.stop();
+
+            audioStream
+                .getTracks()
+                .forEach(track => track.stop());
+
+
+            recordBtn.classList.remove("recording");
+
+            recordBtn.innerHTML =
+                "<span>↻</span> Record Again";
+
+        }
+
+    });
+
+
+    removeAudio.addEventListener("click", () => {
+
+        audioPlayback.src = "";
+
+        audioContainer.classList.remove("show");
+
+        recordBtn.classList.remove("recording");
+
+        recordBtn.innerHTML =
+            "<span>●</span> Record";
+
+        voiceStatus.textContent =
+            "Record yourself talking about this moment.";
+
+    });
+
+
+
+    /* =====================================================
+       PHOTO PREVIEW
+    ===================================================== */
+
+    const imageInput =
+        document.getElementById("memoryImage");
+
+    const cameraImageInput =
+        document.getElementById("memoryImageCamera");
+
+    const imagePreview =
+        document.getElementById("imagePreview");
+
+
+    function showImage(file) {
+
+        if (!file) return;
+
+        imagePreview.innerHTML = "";
+
+        const image =
+            document.createElement("img");
+
+        image.src =
+            URL.createObjectURL(file);
+
+        image.alt =
+            "Memory preview";
+
+        imagePreview.appendChild(image);
+
+    }
+
+
+    imageInput.addEventListener(
+        "change",
+        () => showImage(imageInput.files[0])
+    );
+
+
+    cameraImageInput.addEventListener(
+        "change",
+        () => showImage(cameraImageInput.files[0])
+    );
+
+
+
+    /* =====================================================
+       VIDEO UPLOAD
+    ===================================================== */
+
+    const videoInput =
+        document.getElementById("memoryVideo");
+
+    const videoPreview =
+        document.getElementById("videoPreview");
+
+
+    videoInput.addEventListener("change", () => {
+
+        const file =
+            videoInput.files[0];
+
+        if (!file) return;
+
+        showVideo(file);
+
+    });
+
+
+    function showVideo(file) {
+
+        videoPreview.innerHTML = "";
+
+        const video =
+            document.createElement("video");
+
+        video.src =
+            URL.createObjectURL(file);
+
+        video.controls = true;
+
+        video.playsInline = true;
+
+        videoPreview.appendChild(video);
+
+    }
+
+
+
+    /* =====================================================
+       VIDEO CAMERA
+    ===================================================== */
+
+    const cameraModal =
+        document.getElementById("cameraModal");
+
+    const openCamera =
+        document.getElementById("openCamera");
+
+    const closeCamera =
+        document.getElementById("closeCamera");
+
+    const cameraPreview =
+        document.getElementById("cameraPreview");
+
+    const startVideo =
+        document.getElementById("startVideo");
+
+    const stopVideo =
+        document.getElementById("stopVideo");
+
+    const cameraStatus =
+        document.getElementById("cameraStatus");
+
+
+    let cameraStream;
+
+    let videoRecorder;
+
+    let videoChunks = [];
+
+
+    openCamera.addEventListener(
+        "click",
+        async () => {
+
+            try {
+
+                cameraStream =
+                    await navigator.mediaDevices.getUserMedia({
+                        video: true,
+                        audio: true
+                    });
+
+
+                cameraPreview.srcObject =
+                    cameraStream;
+
+
+                cameraModal.classList.add("show");
+
+
+                cameraStatus.textContent =
+                    "Camera ready. You can start recording.";
+
+            } catch (error) {
+
+                alert(
+                    "Please allow camera and microphone access."
+                );
+
+            }
+
+        }
+    );
+
+
+    closeCamera.addEventListener(
+        "click",
+        closeCameraModal
+    );
+
+
+    function closeCameraModal() {
+
+        if (cameraStream) {
+
+            cameraStream
+                .getTracks()
+                .forEach(track => track.stop());
+
+        }
+
+        cameraPreview.srcObject = null;
+
+        cameraModal.classList.remove("show");
+
+        startVideo.disabled = false;
+
+        stopVideo.disabled = true;
+
+    }
+
+
+
+    /* Start Video */
+
+    startVideo.addEventListener(
+        "click",
+        () => {
+
+            videoChunks = [];
+
+            videoRecorder =
+                new MediaRecorder(cameraStream);
+
+
+            videoRecorder.ondataavailable =
+                event => {
+
+                    if (event.data.size > 0) {
+
+                        videoChunks.push(event.data);
+
+                    }
+
+                };
+
+
+            videoRecorder.onstop = () => {
+
+                const videoBlob =
+                    new Blob(videoChunks, {
+                        type: "video/webm"
+                    });
+
+
+                showVideo(videoBlob);
+
+                cameraStatus.textContent =
+                    "Video recorded successfully.";
+
+            };
+
+
+            videoRecorder.start();
+
+
+            startVideo.disabled = true;
+
+            stopVideo.disabled = false;
+
+
+            cameraStatus.textContent =
+                "Recording your video...";
+
+        }
+    );
+
+
+
+    /* Stop Video */
+
+    stopVideo.addEventListener(
+        "click",
+        () => {
+
+            videoRecorder.stop();
+
+            startVideo.disabled = false;
+
+            stopVideo.disabled = true;
+
+            cameraStatus.textContent =
+                "Processing your video...";
+
+        }
+    );
+
+
+
+    /* =====================================================
+       FORM SUBMIT
+    ===================================================== */
+
+    document
+        .getElementById("memoryForm")
+        .addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            /*
+                Backend connection will be added later.
+
+                For now:
+                - Text is captured
+                - Voice is captured
+                - Photo is captured
+                - Video is captured
+            */
+
+            alert("Memory ready to be saved!");
+
+        });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Capsule | Life Capsule</title>
+
+    <link rel="stylesheet" href="/css/createCapsule.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <div class="glass-card">
+
+        <h1>Create Your Capsule</h1>
+
+        <p class="subtitle">
+            Every story deserves a beautiful beginning.
+        </p>
+
+<form action="/createCapsule" method="post" enctype="multipart/form-data">
+
+            <!-- First Row -->
+
+            <div class="row">
+
+                <div class="input-group">
+
+                    <label>
+                        <i class="fa-solid fa-box-archive"></i>
+                        Capsule Name
+                    </label>
+
+                    <input
+                    type="text"
+                    name="capsuleName"
+                    placeholder="Enter capsule name">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Unlock Date
+                    </label>
+
+                    <input
+                    type="date"
+                    name="unlockDate">
+
+                </div>
+
+            </div>
+
+            <!-- Description -->
+
+            <div class="input-group">
+
+                <label>
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Description
+
+                </label>
+
+                <textarea
+                name="description"
+                placeholder="Write a short description"></textarea>
+
+            </div>
+
+            <!-- Category -->
+
+            <label class="section-title">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                Select Category
+
+            </label>
+
+     <select name="category">
+
+    <option value="College">College</option>
+
+    <option value="Personal">Personal</option>
+
+    <option value="Travel">Travel</option>
+
+    <option value="Family">Family</option>
+
+    <option value="Career">Career</option>
+
+    <option value="Goals">Goals</option>
+
+</select>
+
+            <!-- Row -->
+
+            <div class="row">
+
+                <!-- Upload -->
+
+                <div class="upload-box">
+
+                    <i class="fa-solid fa-image"></i>
+
+                    <p>Choose Cover Image</p>
+
+                    <input type="file" name="coverImageFile" accept="image/*">
+
+                </div>
+
+                <!-- Privacy -->
+
+                <div class="privacy-box">
+
+                    <h3>
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        Privacy
+
+                    </h3>
+
+                    <label>
+
+                        <input type="radio" name="privacy" value="Public">
+
+                        Public
+
+                    </label>
+
+                    <label>
+
+                        <input type="radio" name="privacy" value="Private">
+
+                        Private
+
+                    </label>
+
+                    <label>
+
+                        <input type="radio" name="privacy" value="Secret Capsule">
+
+                        Secret Capsule
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- Secret Pin -->
+
+            <div class="input-group">
+
+                <label>
+
+                    <i class="fa-solid fa-key"></i>
+
+                    Secret PIN
+
+                </label>
+
+                <input
+                type="password"
+                name="secretPin"
+                placeholder="Create Secret PIN">
+
+            </div>
+
+            <!-- Button -->
+
+            <button type="submit" class="create-btn">
+
+                ✨ Create My Capsule
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

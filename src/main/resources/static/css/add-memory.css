@@ -1,0 +1,971 @@
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(230, 211, 166, 0.20),
+            transparent 35%
+        ),
+        #faf9f6;
+
+    color: #333;
+}
+
+
+button,
+input,
+textarea,
+select {
+    font-family: 'Poppins', sans-serif;
+}
+
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page {
+    width: min(1050px, 90%);
+
+    margin: auto;
+
+    padding: 40px 0 80px;
+}
+
+
+
+/* =====================================================
+   BACK
+===================================================== */
+
+.back-link {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    text-decoration: none;
+
+    color: #777;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+
+.back-link:hover {
+    color: #9a7936;
+
+    transform: translateX(-3px);
+}
+
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.page-header {
+    text-align: center;
+
+    padding: 55px 20px 45px;
+}
+
+
+.eyebrow {
+    display: inline-block;
+
+    color: #a28345;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+
+.page-header h1 {
+    margin-top: 8px;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(45px, 6vw, 68px);
+
+    font-weight: 600;
+
+    color: #302d28;
+}
+
+
+.page-header p {
+    margin-top: 8px;
+
+    color: #85817a;
+
+    font-size: 14px;
+
+    font-weight: 300;
+}
+
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.memory-form {
+    background: rgba(255, 255, 255, 0.92);
+
+    border: 1px solid #eee9df;
+
+    border-radius: 25px;
+
+    padding: clamp(25px, 5vw, 55px);
+
+    box-shadow:
+        0 25px 70px rgba(75, 61, 35, 0.07);
+}
+
+
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+.form-section {
+    padding-bottom: 42px;
+
+    margin-bottom: 42px;
+
+    border-bottom: 1px solid #eeeae2;
+}
+
+
+.form-section:last-of-type {
+    border-bottom: none;
+
+    margin-bottom: 0;
+}
+
+
+.section-heading {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+
+.section-number {
+    color: #b19150;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    padding-top: 5px;
+}
+
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 29px;
+
+    font-weight: 600;
+
+    color: #37332d;
+}
+
+
+.section-heading p {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    color: #99948c;
+
+    font-weight: 300;
+}
+
+
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+.input-group {
+    margin-bottom: 22px;
+}
+
+
+.input-group:last-child {
+    margin-bottom: 0;
+}
+
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #5d5952;
+
+    font-size: 12px;
+
+    font-weight: 500;
+}
+
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+
+    border: 1px solid #e4dfd5;
+
+    background: #fcfbf9;
+
+    color: #3d3933;
+
+    border-radius: 11px;
+
+    padding: 14px 16px;
+
+    outline: none;
+
+    font-size: 13px;
+
+    transition: 0.25s;
+}
+
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #b7b3ac;
+
+    font-weight: 300;
+}
+
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+    border-color: #c6a966;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 4px rgba(198, 169, 102, 0.09);
+}
+
+
+.input-group textarea {
+    resize: vertical;
+
+    min-height: 180px;
+
+    line-height: 1.7;
+}
+
+
+.helper-text {
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 10px;
+
+    color: #aaa49b;
+}
+
+
+
+/* =====================================================
+   VOICE
+===================================================== */
+
+.voice-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 22px;
+
+    background: #fbf8f1;
+
+    border: 1px solid #eee4d1;
+
+    border-radius: 17px;
+}
+
+
+.voice-symbol {
+    width: 52px;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f0e7d3;
+
+    font-size: 22px;
+}
+
+
+.voice-info {
+    flex: 1;
+}
+
+
+.voice-info h3 {
+    font-size: 14px;
+
+    font-weight: 500;
+
+    color: #403b34;
+}
+
+
+.voice-info p {
+    margin-top: 3px;
+
+    font-size: 11px;
+
+    color: #9a958d;
+}
+
+
+.record-button {
+    border: none;
+
+    background: #9a7936;
+
+    color: white;
+
+    padding: 11px 17px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-size: 11px;
+
+    transition: 0.25s;
+}
+
+
+.record-button:hover {
+    background: #806126;
+
+    transform: translateY(-1px);
+}
+
+
+.record-button.recording {
+    background: #a34c4c;
+}
+
+
+.recording-preview {
+    display: none;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 15px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #eee8dc;
+
+    border-radius: 11px;
+
+    background: white;
+}
+
+
+.recording-preview.show {
+    display: flex;
+}
+
+
+.recording-preview audio {
+    flex: 1;
+
+    height: 38px;
+}
+
+
+.remove-media {
+    border: none;
+
+    background: transparent;
+
+    color: #a34c4c;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+
+
+/* =====================================================
+   MEDIA CARDS
+===================================================== */
+
+.media-card {
+    border: 1px solid #e9e4db;
+
+    border-radius: 17px;
+
+    padding: 22px;
+
+    margin-bottom: 18px;
+
+    background: #fff;
+
+    transition: 0.25s;
+}
+
+
+.media-card:hover {
+    border-color: #d8c7a1;
+
+    box-shadow:
+        0 10px 30px rgba(80, 65, 35, 0.05);
+}
+
+
+.media-top {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+
+.media-icon {
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #f6f0e4;
+
+    font-size: 20px;
+}
+
+
+.media-icon.video-icon {
+    background: #f3eeee;
+}
+
+
+.media-top h3 {
+    font-size: 14px;
+
+    font-weight: 500;
+
+    color: #403c36;
+}
+
+
+.media-top p {
+    margin-top: 3px;
+
+    color: #99938a;
+
+    font-size: 11px;
+}
+
+
+.media-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+
+.media-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 10px 17px;
+
+    border-radius: 9px;
+
+    border: 1px solid #d8c7a1;
+
+    background: #9a7936;
+
+    color: white;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+
+.media-button:hover {
+    background: #806126;
+
+    transform: translateY(-1px);
+}
+
+
+.media-button.secondary {
+    background: white;
+
+    color: #6c655c;
+
+    border-color: #e1ddd4;
+}
+
+
+.media-button.secondary:hover {
+    background: #faf8f4;
+
+    border-color: #cdbd9b;
+}
+
+
+
+/* =====================================================
+   PREVIEWS
+===================================================== */
+
+.image-preview,
+.video-preview {
+    margin-top: 18px;
+}
+
+
+.image-preview img {
+    width: 100%;
+
+    max-height: 350px;
+
+    object-fit: cover;
+
+    display: block;
+
+    border-radius: 13px;
+}
+
+
+.video-preview video {
+    width: 100%;
+
+    max-height: 400px;
+
+    display: block;
+
+    border-radius: 13px;
+
+    background: #111;
+}
+
+
+
+/* =====================================================
+   DETAILS
+===================================================== */
+
+.details-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+}
+
+
+
+/* =====================================================
+   ACTIONS
+===================================================== */
+
+.form-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding-top: 35px;
+}
+
+
+.cancel-button {
+    text-decoration: none;
+
+    color: #777;
+
+    padding: 12px 22px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    transition: 0.25s;
+}
+
+
+.cancel-button:hover {
+    background: #f7f5f1;
+
+    color: #444;
+}
+
+
+.save-button {
+    border: none;
+
+    cursor: pointer;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: #9a7936;
+
+    color: white;
+
+    padding: 13px 24px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    transition: 0.25s;
+}
+
+
+.save-button:hover {
+    background: #806126;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 7px 20px rgba(120, 91, 36, 0.18);
+}
+
+
+.save-button span {
+    font-size: 17px;
+}
+
+
+
+/* =====================================================
+   CAMERA MODAL
+===================================================== */
+
+.camera-modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(35, 31, 25, 0.72);
+
+    backdrop-filter: blur(8px);
+}
+
+
+.camera-modal.show {
+    display: flex;
+}
+
+
+.camera-box {
+    position: relative;
+
+    width: min(650px, 100%);
+
+    background: #fff;
+
+    border-radius: 22px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+
+.close-camera {
+    position: absolute;
+
+    top: 15px;
+
+    right: 18px;
+
+    width: 34px;
+
+    height: 34px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f5f3ef;
+
+    color: #555;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+
+.camera-header {
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+
+.camera-header h2 {
+    margin-top: 4px;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 30px;
+
+    color: #37332d;
+}
+
+
+#cameraPreview {
+    width: 100%;
+
+    display: block;
+
+    background: #111;
+
+    border-radius: 15px;
+
+    aspect-ratio: 16 / 10;
+
+    object-fit: cover;
+}
+
+
+.camera-controls {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+
+.camera-record,
+.camera-stop {
+    border: none;
+
+    padding: 11px 18px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-size: 11px;
+}
+
+
+.camera-record {
+    background: #9a7936;
+
+    color: white;
+}
+
+
+.camera-stop {
+    background: #a34c4c;
+
+    color: white;
+}
+
+
+.camera-stop:disabled {
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+
+#cameraStatus {
+    text-align: center;
+
+    margin-top: 12px;
+
+    color: #999;
+
+    font-size: 11px;
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .page {
+        width: 92%;
+
+        padding-top: 25px;
+    }
+
+
+    .page-header {
+        padding: 40px 10px 30px;
+    }
+
+
+    .memory-form {
+        padding: 25px 20px;
+
+        border-radius: 19px;
+    }
+
+
+    .section-heading {
+        gap: 12px;
+    }
+
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+
+    .details-grid {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+
+    .voice-card {
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+    }
+
+
+    .voice-info {
+        min-width: calc(100% - 70px);
+    }
+
+
+    .record-button {
+        width: 100%;
+    }
+
+
+    .media-buttons {
+        flex-direction: column;
+    }
+
+
+    .media-button {
+        width: 100%;
+    }
+
+
+    .form-actions {
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+    }
+
+
+    .cancel-button {
+        text-align: center;
+    }
+
+
+    .save-button {
+        justify-content: center;
+    }
+
+
+    .camera-box {
+        padding: 20px;
+    }
+
+}

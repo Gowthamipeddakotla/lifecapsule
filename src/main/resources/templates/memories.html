@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Capsules | Life Capsule</title>
+
+    <link rel="stylesheet" href="/css/memories.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="page-overlay"></div>
+
+
+<!-- ========================================= -->
+<!-- NAVIGATION -->
+<!-- ========================================= -->
+
+<header class="navbar">
+
+
+    <!-- Logo -->
+
+    <div class="logo">
+
+        <i class="fa-solid fa-box-open"></i>
+
+        Life Capsule
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <a href="/">
+
+            <i class="fa-solid fa-house"></i>
+
+            Home
+
+        </a>
+
+
+        <a href="/memories" class="active">
+
+            <i class="fa-solid fa-box-archive"></i>
+
+            My Capsules
+
+        </a>
+
+
+        <a href="#">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            Timeline
+
+        </a>
+
+
+        <a href="#">
+
+            <i class="fa-solid fa-heart"></i>
+
+            Favorites
+
+        </a>
+
+    </nav>
+
+
+    <!-- Create Capsule -->
+
+    <a href="/createCapsule" class="create-btn">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Create Capsule
+
+    </a>
+
+
+</header>
+
+
+
+<!-- ========================================= -->
+<!-- MAIN CONTENT -->
+<!-- ========================================= -->
+
+<main class="main-container">
+
+
+    <!-- ========================================= -->
+    <!-- PAGE HEADING -->
+    <!-- ========================================= -->
+
+    <section class="heading-section">
+
+
+        <p class="small-heading">
+
+            YOUR PERSONAL COLLECTION
+
+        </p>
+
+
+        <h1>
+
+            My Beautiful Capsules
+
+        </h1>
+
+
+        <p class="description">
+
+            Every capsule holds a chapter of your life.
+            Open one and relive the moments you've preserved.
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- SEARCH & FILTER -->
+    <!-- ========================================= -->
+
+    <section class="tools">
+
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search your capsules...">
+
+        </div>
+
+
+        <!-- Category -->
+
+        <select id="categoryFilter">
+
+            <option value="all">
+
+                All Categories
+
+            </option>
+
+
+            <option value="College">
+
+                🎓 College
+
+            </option>
+
+
+            <option value="Personal">
+
+                ❤️ Personal
+
+            </option>
+
+
+            <option value="Travel">
+
+                ✈️ Travel
+
+            </option>
+
+
+            <option value="Family">
+
+                👨‍👩‍👧 Family
+
+            </option>
+
+
+            <option value="Career">
+
+                💼 Career
+
+            </option>
+
+
+            <option value="Goals">
+
+                🎯 Goals
+
+            </option>
+
+        </select>
+
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- CAPSULE GRID -->
+    <!-- ========================================= -->
+
+    <section class="capsule-grid">
+
+
+        <!-- ========================================= -->
+        <!-- CAPSULE CARD -->
+        <!-- ========================================= -->
+
+        <div class="capsule-card"
+             th:each="capsule : ${capsules}"
+             th:attr="data-category=${capsule.category}">
+
+
+            <!-- ========================================= -->
+            <!-- COVER -->
+            <!-- ========================================= -->
+
+            <div class="cover">
+
+
+                <!-- Uploaded image -->
+
+                <img
+                        th:if="${capsule.coverImage != null and !#strings.isEmpty(capsule.coverImage)}"
+                        th:src="@{${capsule.coverImage}}"
+                        alt="Capsule Cover"
+                        class="capsule-image">
+
+
+
+                <!-- Category icon if no image -->
+
+                <div class="cover-icon"
+                     th:if="${capsule.coverImage == null or #strings.isEmpty(capsule.coverImage)}">
+
+
+                    <span th:if="${capsule.category == 'College'}">
+
+                        🎓
+
+                    </span>
+
+
+                    <span th:if="${capsule.category == 'Personal'}">
+
+                        ❤️
+
+                    </span>
+
+
+                    <span th:if="${capsule.category == 'Travel'}">
+
+                        ✈️
+
+                    </span>
+
+
+                    <span th:if="${capsule.category == 'Family'}">
+
+                        👨‍👩‍👧
+
+                    </span>
+
+
+                    <span th:if="${capsule.category == 'Career'}">
+
+                        💼
+
+                    </span>
+
+
+                    <span th:if="${capsule.category == 'Goals'}">
+
+                        🎯
+
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- Privacy -->
+
+                <span class="privacy"
+                      th:text="${capsule.privacy}">
+
+                    Private
+
+                </span>
+
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- CARD CONTENT -->
+            <!-- ========================================= -->
+
+            <div class="card-content">
+
+
+                <!-- Category -->
+
+                <p class="category"
+                   th:text="${capsule.category}">
+
+                    College
+
+                </p>
+
+
+
+                <!-- Capsule Name -->
+
+                <h2 th:text="${capsule.capsuleName}">
+
+                    College Memories
+
+                </h2>
+
+
+
+                <!-- Description -->
+
+                <p class="card-description"
+                   th:text="${capsule.description}">
+
+                    Capsule description
+
+                </p>
+
+
+
+                <!-- ========================================= -->
+                <!-- CARD INFORMATION -->
+                <!-- ========================================= -->
+
+                <div class="card-info">
+
+
+                    <!-- Unlock date -->
+
+                    <span>
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span th:text="${capsule.unlockDate}">
+
+                            2026
+
+                        </span>
+
+                    </span>
+
+
+
+                    <!-- Memory count -->
+
+                    <span>
+
+                        <i class="fa-regular fa-images"></i>
+
+                        0 Memories
+
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- ========================================= -->
+                <!-- OPEN CAPSULE -->
+                <!-- ========================================= -->
+
+                <a
+                        th:href="@{/capsule/{id}(id=${capsule.id})}"
+                        class="open-btn">
+
+
+                    <span>
+
+                        Open Capsule
+
+                    </span>
+
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- EMPTY STATE -->
+    <!-- ========================================= -->
+
+    <div class="empty-state" id="emptyState">
+
+
+        <div class="empty-icon">
+
+            📦
+
+        </div>
+
+
+        <h2>
+
+            Your story hasn't begun yet
+
+        </h2>
+
+
+        <p>
+
+            Create your first capsule and start
+            preserving the moments that matter.
+
+        </p>
+
+
+        <a href="/createCapsule" class="empty-btn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Create My First Capsule
+
+        </a>
+
+
+    </div>
+
+
+</main>
+
+
+
+<!-- ========================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================= -->
+
+<script src="/js/memories.js"></script>
+
+
+</body>
+
+</html>

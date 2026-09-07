@@ -1,0 +1,475 @@
+/* ==========================
+        GENERAL
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:
+    linear-gradient(rgba(20,18,25,.55),
+    rgba(20,18,25,.55)),
+    url("/images/background.png");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+}
+
+/* ==========================
+      GLASS CONTAINER
+========================== */
+
+.glass-card{
+
+    width:1000px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:30px;
+
+    padding:45px;
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.45),
+    0 0 30px rgba(248,231,161,.12);
+
+    transition:.4s;
+
+    animation:fadeUp .8s ease;
+}
+
+.glass-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 30px 60px rgba(0,0,0,.55),
+    0 0 40px rgba(248,231,161,.25);
+
+}
+
+/* ==========================
+        ANIMATION
+========================== */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(60px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* ==========================
+          TITLE
+========================== */
+
+h1{
+
+    font-family:'Playfair Display',serif;
+
+    text-align:center;
+
+    color:#F8E7A1;
+
+    font-size:50px;
+
+    letter-spacing:2px;
+
+    margin-bottom:10px;
+
+    text-shadow:
+    0 0 15px rgba(248,231,161,.45);
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#ddd;
+
+    margin-bottom:40px;
+
+    font-size:16px;
+
+}
+
+/* ==========================
+         ROW
+========================== */
+
+.row{
+
+    display:flex;
+
+    gap:25px;
+
+    margin-bottom:25px;
+
+}
+
+.row>*{
+
+    flex:1;
+
+}
+
+/* ==========================
+        LABELS
+========================== */
+
+label,
+.section-title{
+
+    display:block;
+
+    color:#F8E7A1;
+
+    font-weight:600;
+
+    margin-bottom:10px;
+
+    font-size:15px;
+
+}
+
+label i{
+
+    margin-right:8px;
+
+}
+
+/* ==========================
+     INPUTS
+========================== */
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.10);
+
+    color:white;
+
+    outline:none;
+
+    transition:.35s;
+
+    font-size:15px;
+
+}
+
+textarea{
+
+    resize:none;
+
+    height:130px;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#d7d7d7;
+
+}
+
+input:focus,
+textarea:focus{
+
+    background:rgba(255,255,255,.16);
+
+    box-shadow:
+    0 0 18px rgba(248,231,161,.35);
+
+    transform:translateY(-2px);
+
+}
+
+input[type="date"]{
+
+    color:white;
+
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator{
+
+    filter:invert(1);
+
+    cursor:pointer;
+
+}
+
+/* ==========================
+      CATEGORY GRID
+========================== */
+
+.category-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+    margin-bottom:35px;
+
+}
+
+.category-card{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:20px;
+
+    padding:22px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    color:white;
+
+    font-size:30px;
+
+}
+
+.category-card span{
+
+    display:block;
+
+    margin-top:12px;
+
+    font-size:15px;
+
+}
+
+.category-card:hover{
+
+    transform:translateY(-8px);
+
+    border:1px solid #F8E7A1;
+
+    box-shadow:
+
+    0 0 20px rgba(248,231,161,.4);
+
+    background:rgba(255,255,255,.16);
+
+}
+
+/* ==========================
+      UPLOAD BOX
+========================== */
+
+.upload-box{
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    color:white;
+
+    border:1px dashed #F8E7A1;
+
+    transition:.3s;
+
+}
+
+.upload-box:hover{
+
+    background:rgba(255,255,255,.14);
+
+    transform:translateY(-5px);
+
+}
+
+.upload-box i{
+
+    font-size:40px;
+
+    color:#F8E7A1;
+
+    margin-bottom:12px;
+
+}
+
+.upload-box input{
+
+    margin-top:20px;
+
+}
+
+/* ==========================
+      PRIVACY BOX
+========================== */
+
+.privacy-box{
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.privacy-box h3{
+
+    color:#F8E7A1;
+
+    margin-bottom:18px;
+
+}
+
+.privacy-box label{
+
+    display:block;
+
+    color:white;
+
+    margin-bottom:15px;
+
+    cursor:pointer;
+
+}
+
+input[type="radio"]{
+
+    accent-color:#F8E7A1;
+
+    transform:scale(1.2);
+
+    margin-right:10px;
+
+}
+
+/* ==========================
+       BUTTON
+========================== */
+
+.create-btn{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    margin-top:25px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    background:
+    linear-gradient(135deg,
+    #F8E7A1,
+    #FFD76A);
+
+    color:#222;
+
+    transition:.35s;
+
+}
+
+.create-btn:hover{
+
+    transform:translateY(-4px);
+
+    letter-spacing:1px;
+
+    box-shadow:
+    0 10px 25px rgba(248,231,161,.45);
+
+}
+
+/* ==========================
+      RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+
+.row{
+
+flex-direction:column;
+
+}
+
+.category-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.glass-card{
+
+width:100%;
+
+padding:30px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.category-grid{
+
+grid-template-columns:1fr;
+
+}
+
+h1{
+
+font-size:36px;
+
+}
+
+}

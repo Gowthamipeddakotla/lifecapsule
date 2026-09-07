@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${capsule.capsuleName} + ' | Life Capsule'">
+        Capsule | Life Capsule
+    </title>
+
+    <link rel="stylesheet" href="/css/capsuleDetails.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <span class="logo-icon">📦</span>
+
+            Life Capsule
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/memories" class="active">
+                <i class="fa-solid fa-box-archive"></i>
+                My Capsules
+            </a>
+
+        </div>
+
+        <a href="/createCapsule" class="create-btn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Create Capsule
+
+        </a>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <main class="capsule-container">
+
+
+        <!-- Capsule Header -->
+
+        <section class="capsule-header">
+
+            <div class="capsule-icon">
+
+                <span th:if="${capsule.category == 'College'}">🎓</span>
+
+                <span th:if="${capsule.category == 'Personal'}">❤️</span>
+
+                <span th:if="${capsule.category == 'Travel'}">✈️</span>
+
+                <span th:if="${capsule.category == 'Family'}">👨‍👩‍👧</span>
+
+                <span th:if="${capsule.category == 'Career'}">💼</span>
+
+                <span th:if="${capsule.category == 'Goals'}">🎯</span>
+
+            </div>
+
+
+            <div class="capsule-heading">
+
+                <span
+                    class="category"
+                    th:text="${capsule.category}">
+                    College
+                </span>
+
+                <h1 th:text="${capsule.capsuleName}">
+                    College Life
+                </h1>
+
+                <p th:text="${capsule.description}">
+                    My college journey.
+                </p>
+
+            </div>
+
+
+            <div class="capsule-actions">
+
+                <button class="edit-btn">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                    Edit Capsule
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Capsule Information -->
+
+        <section class="capsule-info">
+
+            <div class="info-item">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <div>
+
+                    <span>Unlock Date</span>
+
+                    <strong th:text="${capsule.unlockDate}">
+                        2026-02-06
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <div>
+
+                    <span>Privacy</span>
+
+                    <strong th:text="${capsule.privacy}">
+                        Private
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-heart"></i>
+
+                <div>
+
+                    <span>Memories</span>
+
+                    <strong>0</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Memories -->
+
+        <section class="memories-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="small-title">
+                        YOUR COLLECTION
+                    </span>
+
+                    <h2>My Memories</h2>
+
+                </div>
+
+
+                <!-- Add Memory -->
+
+        <a th:href="@{/capsule/{id}/addMemory(id=${capsule.id})}"
+            class="add-memory-btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Memory
+        </a>
+
+            </div>
+
+
+            <!-- Empty Memory Area -->
+
+            <div class="empty-memories">
+
+                <!--
+                    Memories will be displayed here later.
+
+                    We are intentionally not showing
+                    fake/sample memories.
+                -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
